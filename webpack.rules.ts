@@ -1,4 +1,5 @@
 import type { ModuleOptions } from 'webpack';
+import postcssNormalize from 'postcss-normalize';
 
 export const rules: Required<ModuleOptions>['rules'] = [
   // Add support for native node modules
@@ -28,4 +29,15 @@ export const rules: Required<ModuleOptions>['rules'] = [
       },
     },
   },
+  // {
+  //   test: /\.css$/,
+  //   use: [
+  //     'style-loader',
+  //     { loader: 'css-loader', options: { importLoaders: 1 } },
+  //     { loader: 'postcss-loader', options: {
+  //         ident: 'postcss',
+  //
+  //       } }
+  //   ]
+  // }
 ];

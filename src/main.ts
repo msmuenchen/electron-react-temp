@@ -1,14 +1,6 @@
 import { app, BrowserWindow } from 'electron';
 import started from 'electron-squirrel-startup';
 import {installExtension, REACT_DEVELOPER_TOOLS} from 'electron-devtools-installer';
-import { registerRoute } from './lib/electron-router-dom'
-
-type Route = Parameters<typeof registerRoute>[0]
-
-interface WindowProps extends Electron.BrowserWindowConstructorOptions {
-  id: Route['id']
-  query?: Route['query']
-}
 
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
@@ -30,12 +22,7 @@ const createWindow = (): void => {
   });
 
   // and load the index.html of the app.
-  registerRoute({
-    id: "main",
-    // @ts-ignore TS2740
-    browserWindow: window,
-    htmlFile: MAIN_WINDOW_WEBPACK_ENTRY,
-  })
+  mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
 
   // Open the DevTools.
   mainWindow.webContents.openDevTools();

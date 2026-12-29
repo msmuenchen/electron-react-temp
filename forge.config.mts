@@ -11,9 +11,6 @@ import { FuseV1Options, FuseVersion } from '@electron/fuses';
 import { mainConfig } from './webpack.main.config';
 import { rendererConfig } from './webpack.renderer.config';
 
-import { settings } from './src/lib/electron-router-dom'
-
-
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
@@ -42,7 +39,6 @@ const config: ForgeConfig = {
           },
         ],
       },
-      port: settings.port,
     }),
     // Fuses are used to enable/disable various Electron functionality
     // at package time, before code signing the application
